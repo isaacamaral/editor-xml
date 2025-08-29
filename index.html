@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de CNPJ e Custo por Item — XML NF-e</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="big">
+<header>
+  <div class="brand">
+    <img src="./assets/logo_ti_autocom.png"
+         alt="Logo TI Autocom">
+  </div>
+  <h1>Editor de CNPJ e Custo por Item — XML NF-e</h1>
+  <p class="desc">Edite
+    <b>CNPJ</b>, 
+    <b>preço de custo</b> e 
+    <b>unidade de medida</b> por item e salve uma 
+    <b>cópia da NF-e alterada</b> para uso interno do seu sistema (sem assinatura).
+  </p>
+</header>
+
+<main>
+  <div class="panel">
+    <div id="dropzone" class="row"
+         onclick="document.getElementById('file').click()"
+         ondragover="evtDragOver(event)" ondragleave="evtDragLeave(event)" ondrop="evtDrop(event)">
+      <div class="grow">
+        <b>Abra um XML da NF-e</b><br>
+        <span class="help">Clique aqui ou arraste o arquivo .xml. Suporta &lt;nfeProc&gt; e &lt;NFe&gt; (v4.00).</span>
+      </div>
+      <div>
+        <span class="help" style="background:#eef3ff;border:1px solid #d8e3ff;border-radius:999px;padding:6px 10px;">Importar XML</span>
+      </div>
+      <input id="file" type="file" accept=".xml">
+    </div>
+
+    <div id="meta" class="info hidden" aria-live="polite"></div>
+
+    <div class="toolbar hidden" id="toolbar">
+      <label for="chave"><b>Chave:</b></label>
+      <input type="text" id="chave" placeholder="Somente números" maxlength="44" style="max-width:450px;">
+      <label for="cnpjDest"><b>CNPJ Destinatário:</b></label>
+      <input type="text" id="cnpjDest" placeholder="Somente números" maxlength="14" style="max-width:200px;">
+      <button onclick="exportAlteredNFeXML()">Salvar XML alterado (uso interno)</button>
+      <button class="secondary" onclick="limparTudo()">Limpar</button>
+      <div class="spacer"></div>
+      <div class="sum" id="sum"></div>
+    </div>
+
+    <div id="tableWrap" class="hidden">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>#</th><th>Código</th><th>Descrição</th><th>Unid.</th><th>Qtd</th>
+            <th>Vlr Unit. NF-e</th><th>Vlr Total NF-e</th>
+            <th>Preço de Custo (unit.)</th><th>Custo Total</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="foot">Dica: altere <i>Preço de Custo (unit.)</i> e, se necessário, a <i>Unid.</i>. O total é calculado (Qtd × Custo).</div>
+    </div>
+  </div>
+
+  <p class="help" style="margin-top:14px">
+    ⚠️ Alterar um XML de NF-e autorizado invalida a assinatura. O arquivo salvo aqui é apenas para <b>uso interno</b> (import no seu sistema), <b>não</b> é documento fiscal.
+  </p>
+</main>
+
+<footer>
+  By <b>Isaac Amaral e Diogo Faleiro</b> — © 2025
+</footer>
+
+<script src="./script.js"></script>
+</body>
+</html>
